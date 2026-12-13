@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velmora Tideledger — a fishing day on an invented lake</title>
+<meta name="description" content="Cast, hook, fight and land twelve invented fish, sell the creel, upgrade your tackle and fill the day's contract before dusk.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='45' cy='50' rx='38' ry='22' fill='%232ec4b6'/%3E%3Cpath d='M78 50 L98 30 L98 70 Z' fill='%23ff9f1c'/%3E%3Ccircle cx='30' cy='44' r='6' fill='%2316222e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Velmora Tideledger fishing game">
+  <canvas id="lake" width="1280" height="720"></canvas>
+
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-name">VELMORA <span>TIDELEDGER</span></div>
+      <div class="brand-sub" id="spotName">Reedmere Shallows</div>
+    </div>
+    <div class="stat" title="Day and time"><label>DAY</label><strong id="dayClock">1 · 08:20</strong></div>
+    <div class="stat" title="Weather"><label>WEATHER</label><strong id="weather">☀ Clear gold</strong></div>
+    <div class="stat gold" title="Coins in your purse"><label>COINS</label><strong id="coins">45</strong></div>
+    <div class="stat" title="Fish in the creel and what they are worth">
+      <label>CREEL</label><strong id="creel">0 fish · 0c</strong>
+    </div>
+    <div class="stat contract" title="Today's guild contract">
+      <label>CONTRACT</label><strong id="contract">—</strong>
+    </div>
+    <nav class="topbtns">
+      <button id="btnShop" type="button">🛒 Shop <kbd>B</kbd></button>
+      <button id="btnLog" type="button">📖 Log <kbd>L</kbd></button>
+      <button id="btnHelp" type="button">? Help <kbd>H</kbd></button>
+      <button id="btnSound" type="button" title="Toggle sound">🔊</button>
+    </nav>
+  </header>
+
+  <div id="spots" role="tablist" aria-label="Fishing spots">
+    <button type="button" data-spot="0" class="spot active">1 · Reedmere</button>
+    <button type="button" data-spot="1" class="spot">2 · Glassfen</button>
+    <button type="button" data-spot="2" class="spot">3 · Nacre Reach</button>
+  </div>
+
+  <div id="notice" role="status"></div>
+
+  <div id="catchCard" class="hidden" aria-live="polite"></div>
+
+  <footer id="hintbar">
+    <span><kbd>Hold SPACE / mouse</kbd> charge &amp; cast</span>
+    <span><kbd>Click / SPACE</kbd> strike on <b class="bang">!</b></span>
+    <span><kbd>Hold</kbd> reel · <kbd>Release</kbd> ease tension</span>
+    <span><kbd>1–3</kbd> spots · <kbd>B</kbd> shop · <kbd>L</kbd> log</span>
+  </footer>
+
+  <section id="overlay" class="hidden" aria-modal="true" role="dialog">
+    <div id="overlayCard">
+      <button id="overlayClose" type="button" aria-label="Close">✕</button>
+      <div id="overlayBody"></div>
+    </div>
+  </section>
+
+  <section id="dayEnd" class="hidden" aria-modal="true" role="dialog">
+    <div id="dayEndCard"></div>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
